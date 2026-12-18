@@ -1,5 +1,5 @@
 /* 치킨 저금통 서비스 워커 — 앱 껍데기(같은 출처)만 캐시해서 오프라인에서도 열립니다. */
-const CACHE = 'no-spend-piggy-v1';
+const CACHE = 'no-spend-piggy-v2';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
