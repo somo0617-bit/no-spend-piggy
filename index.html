@@ -1551,5 +1551,310 @@
     });
   }
 </script>
+
+<!-- 📲 홈 화면 설치 안내 (PWA) — 설치 가능한 환경에서만 조용히 나타난다 -->
+<style>
+  #pwaInstallBar, #pwaInstallBar *:not(img), #pwaInstallSheet, #pwaInstallSheet * { box-sizing: border-box; }
+  #pwaInstallBar {
+    position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px);
+    display: none; align-items: center; gap: 9px;
+    width: calc(100vw - 24px); max-width: 430px;
+    padding: 9px 8px 9px 11px; border-radius: 16px;
+    background: #FFFFFF; color: #2D1E12;
+    border: 1px solid #F2DFC2;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, .18);
+    opacity: 0; pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 9990; font-family: inherit; line-height: 1.25;
+  }
+  #pwaInstallBar.is-on {
+    display: flex; opacity: 1; transform: translate(-50%, 0); pointer-events: auto;
+  }
+  #pwaInstallBar img {
+    width: 34px; height: 34px; border-radius: 9px; flex: 0 0 auto; display: block;
+  }
+  #pwaInstallBar .pwa-txt { flex: 1 1 auto; min-width: 0; }
+  #pwaInstallBar .pwa-txt b {
+    display: block; font-size: 13px; font-weight: 800; letter-spacing: -.01em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #pwaInstallBar .pwa-txt small {
+    display: block; font-size: 11px; color: #7C634E; margin-top: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #pwaInstallGo {
+    flex: 0 0 auto; border: 0; cursor: pointer; font-family: inherit;
+    background: #EA580C; color: #FFFFFF;
+    font-size: 12.5px; font-weight: 800; padding: 8px 14px; border-radius: 999px;
+  }
+  #pwaInstallX {
+    flex: 0 0 auto; border: 0; background: transparent; color: #7C634E;
+    font-size: 13px; line-height: 1; padding: 7px 5px; cursor: pointer; font-family: inherit;
+  }
+  body.pwa-bar-on .wrap { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+  #pwaInstallSheet {
+    display: none; position: fixed; inset: 0; z-index: 9999;
+    background: rgba(10, 15, 25, .46);
+    padding: 18px; align-items: center; justify-content: center;
+    font-family: inherit;
+  }
+  #pwaInstallSheet.is-open { display: flex; }
+  #pwaInstallSheet .pwa-box {
+    width: 100%; max-width: 360px; max-height: 86vh; overflow: auto;
+    background: #FFFFFF; color: #2D1E12; border-radius: 20px;
+    border: 1px solid #F2DFC2; padding: 20px 18px 16px;
+    box-shadow: 0 24px 60px rgba(10, 15, 25, .3);
+    -webkit-overflow-scrolling: touch;
+  }
+  #pwaInstallSheet h3 {
+    margin: 0 0 10px; font-size: 16.5px; font-weight: 800; letter-spacing: -.01em;
+  }
+  #pwaInstallSheet .pwa-lead {
+    margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: #7C634E;
+  }
+  #pwaInstallSheet .pwa-lead b { color: #2D1E12; }
+  #pwaInstallSheet .pwa-steps {
+    margin: 0 0 12px; padding-left: 19px; font-size: 13px; line-height: 1.72;
+  }
+  #pwaInstallSheet .pwa-steps li { margin-bottom: 3px; }
+  #pwaInstallSheet .pwa-steps b { color: #EA580C; }
+  #pwaInstallSheet .pwa-url {
+    font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 11.5px;
+    background: #FEF3DF; border: 1px solid #F2DFC2; border-radius: 10px;
+    padding: 8px 9px; color: #7C634E; word-break: break-all; margin: 0 0 12px;
+  }
+  #pwaInstallSheet .pwa-note {
+    min-height: 15px; font-size: 12px; line-height: 1.5; color: #EA580C;
+    font-weight: 700; margin: 0 0 10px;
+  }
+  #pwaInstallSheet .pwa-actions {
+    display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap;
+  }
+  .pwa-btn {
+    border: 0; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 800;
+    padding: 10px 16px; border-radius: 12px; background: #EA580C; color: #FFFFFF;
+  }
+  .pwa-btn-ghost {
+    border: 1px solid #F2DFC2; background: transparent; color: #7C634E; cursor: pointer;
+    font-family: inherit; font-size: 13px; font-weight: 700; padding: 10px 14px; border-radius: 12px;
+  }
+  .pwa-btn[hidden], .pwa-btn-ghost[hidden] { display: none; }
+  @media (prefers-color-scheme: dark) {
+    #pwaInstallBar { background: #221B15; color: #FFF7ED; border-color: #3D2F23; }
+    #pwaInstallBar .pwa-txt small, #pwaInstallX { color: #C7B29E; }
+    #pwaInstallGo { background: #FB923C; color: #2D1E12; }
+    #pwaInstallSheet .pwa-box { background: #221B15; color: #FFF7ED; border-color: #3D2F23; }
+    #pwaInstallSheet .pwa-lead, #pwaInstallSheet .pwa-url { color: #C7B29E; }
+    #pwaInstallSheet .pwa-lead b { color: #FFF7ED; }
+    #pwaInstallSheet .pwa-steps b, #pwaInstallSheet .pwa-note { color: #FB923C; }
+    #pwaInstallSheet .pwa-url { background: #2D231A; border-color: #3D2F23; }
+    .pwa-btn { background: #FB923C; color: #2D1E12; }
+    .pwa-btn-ghost { border-color: #3D2F23; color: #C7B29E; }
+  }
+</style>
+
+<div id="pwaInstallBar" role="region" aria-label="앱 설치 안내">
+  <img src="./icon-192.png" alt="" width="34" height="34">
+  <div class="pwa-txt">
+    <b>📲 내 폰에 앱으로 설치</b>
+    <small>홈 화면에 두면 한 번에 열려요</small>
+  </div>
+  <button id="pwaInstallGo" type="button">설치</button>
+  <button id="pwaInstallX" type="button" aria-label="설치 안내 닫기">✕</button>
+</div>
+
+<div id="pwaInstallSheet" role="dialog" aria-modal="true" aria-labelledby="pwaSheetTitle">
+  <div class="pwa-box">
+    <h3 id="pwaSheetTitle">📲 내 폰에 앱으로 설치</h3>
+    <div id="pwaSheetBody"></div>
+    <p class="pwa-note" id="pwaSheetNote"></p>
+    <div class="pwa-actions">
+      <button id="pwaOpenChrome" class="pwa-btn-ghost" type="button" hidden>크롬으로 열기</button>
+      <button id="pwaCopyLink" class="pwa-btn-ghost" type="button" hidden>링크 복사</button>
+      <button id="pwaSheetClose" class="pwa-btn" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var bar = document.getElementById('pwaInstallBar');
+  var sheet = document.getElementById('pwaInstallSheet');
+  var sheetBody = document.getElementById('pwaSheetBody');
+  var sheetNote = document.getElementById('pwaSheetNote');
+  var goBtn = document.getElementById('pwaInstallGo');
+  var barClose = document.getElementById('pwaInstallX');
+  var sheetClose = document.getElementById('pwaSheetClose');
+  var copyBtn = document.getElementById('pwaCopyLink');
+  var chromeBtn = document.getElementById('pwaOpenChrome');
+  if (!bar || !sheet || !sheetBody) return;
+
+  var HINT_KEY = '__pwa_install_hint_v1__';
+  var DISMISS_DAYS = 7;
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPad|iPhone|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var isWebView = /\bwv\b/i.test(ua);
+  var inApp = /KAKAOTALK|Instagram|FBAN|FBAV|NAVER|DaumApps|Line\/|Band\/|Snapchat|Pinterest|Threads|Everytime|Twitter/i.test(ua);
+  var deferred = null;
+  var shown = false;
+  var done = false;
+
+  function isStandalone() {
+    try {
+      if (window.matchMedia) {
+        if (window.matchMedia('(display-mode: standalone)').matches) return true;
+        if (window.matchMedia('(display-mode: fullscreen)').matches) return true;
+        if (window.matchMedia('(display-mode: minimal-ui)').matches) return true;
+      }
+    } catch (e) {}
+    return navigator.standalone === true;
+  }
+  function inEmbeddedApp() {
+    try {
+      if (window.top !== window.self) return true;
+      var envName = String.fromCharCode(80, 105, 99, 107, 108, 101);
+      if (window[envName] || window[envName.toLowerCase()] || window['__' + envName.toUpperCase() + '__'] || window[envName + 'App']) return true;
+      if (new RegExp(envName, 'i').test(ua)) return true;
+    } catch (e) { return true; }
+    return false;
+  }
+  function hiddenRecently() {
+    try {
+      var v = Number(localStorage.getItem(HINT_KEY) || 0);
+      return v > 0 && (Date.now() - v) < DISMISS_DAYS * 86400000;
+    } catch (e) { return false; }
+  }
+  function remember() {
+    try { localStorage.setItem(HINT_KEY, String(Date.now())); } catch (e) {}
+  }
+  function hideBar() {
+    bar.classList.remove('is-on');
+    document.body.classList.remove('pwa-bar-on');
+  }
+  function showBar() {
+    if (shown || done) return;
+    if (isStandalone() || inEmbeddedApp() || isWebView || hiddenRecently()) return;
+    shown = true;
+    bar.classList.add('is-on');
+    document.body.classList.add('pwa-bar-on');
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    if (e && e.preventDefault) e.preventDefault();
+    deferred = e;
+    showBar();
+  });
+  window.addEventListener('appinstalled', function () {
+    done = true;
+    hideBar();
+    remember();
+  });
+  setTimeout(showBar, 1200);
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function steps(items) {
+    var h = '<ol class="pwa-steps">';
+    for (var i = 0; i < items.length; i++) h += '<li>' + items[i] + '</li>';
+    return h + '</ol>';
+  }
+  function pageUrl() { return location.origin + location.pathname; }
+
+  function openSheet() {
+    var h, copy = false, chrome = false;
+    if (isIOS) {
+      if (inApp) {
+        copy = true;
+        h = '<p class="pwa-lead">지금은 앱 안의 브라우저로 열려 있어서 홈 화면 추가가 안 돼요.<br><b>사파리</b>로 열면 바로 추가할 수 있어요.</p>' +
+          steps(['아래 <b>링크 복사</b>를 누르세요.', '사파리를 열고 주소창에 붙여넣으세요.', '아래 <b>공유</b>(⬆️) → <b>홈 화면에 추가</b>를 누르면 끝!']);
+      } else {
+        h = '<p class="pwa-lead">아이폰은 <b>공유</b> 버튼으로 홈 화면에 추가하면 앱처럼 열려요.</p>' +
+          steps(['화면 아래 <b>공유</b>(⬆️)를 누르세요.', '목록에서 <b>홈 화면에 추가</b>를 고르세요.', '오른쪽 위 <b>추가</b>를 누르면 끝!']);
+      }
+    } else if (inApp) {
+      copy = true; chrome = isAndroid;
+      h = '<p class="pwa-lead">지금은 앱 안의 브라우저로 열려 있어서 설치 창이 뜨지 않아요.<br><b>크롬</b>이나 <b>삼성 인터넷</b>으로 열면 바로 설치돼요.</p>' +
+        steps(['아래 <b>링크 복사</b>를 누르세요.', '크롬 주소창에 붙여넣어 여세요.', '아래쪽 <b>설치</b> 버튼을 다시 누르면 끝!']);
+    } else if (isAndroid) {
+      copy = true; chrome = true;
+      h = '<p class="pwa-lead">이 브라우저에서는 설치 창이 뜨지 않아요.<br><b>크롬</b> 최신 버전이나 <b>삼성 인터넷</b>에서 열어 주세요.</p>' +
+        steps(['크롬을 열고 주소창에 아래 주소를 붙여넣으세요.', '오른쪽 위 <b>⋮</b> → <b>앱 설치</b>(또는 홈 화면에 추가)를 누르면 끝!']) +
+        '<p class="pwa-url">' + esc(pageUrl()) + '</p>';
+    } else {
+      copy = true;
+      h = '<p class="pwa-lead">PC에서는 주소창 오른쪽의 <b>설치</b> 아이콘을 누르면 앱으로 설치돼요.</p>' +
+        steps(['주소창 오른쪽 <b>설치</b> 아이콘(모니터⬇)을 찾으세요.', '없으면 <b>⋮</b> 메뉴 → <b>앱</b> → <b>이 사이트를 앱으로 설치</b>.']) +
+        '<p class="pwa-url">' + esc(pageUrl()) + '</p>';
+    }
+    sheetBody.innerHTML = h;
+    copyBtn.hidden = !copy;
+    chromeBtn.hidden = !chrome;
+    sheetNote.textContent = '';
+    sheet.classList.add('is-open');
+    try { sheetClose.focus(); } catch (e) {}
+  }
+  function closeSheet() { sheet.classList.remove('is-open'); }
+
+  goBtn.addEventListener('click', function () {
+    if (deferred && typeof deferred.prompt === 'function') {
+      var p = deferred;
+      deferred = null;
+      p.prompt();
+      if (p.userChoice && p.userChoice.then) {
+        p.userChoice.then(function (r) {
+          if (r && r.outcome === 'accepted') { done = true; remember(); }
+          hideBar();
+        })['catch'](function () { hideBar(); });
+      } else { hideBar(); }
+      return;
+    }
+    openSheet();
+  });
+
+  barClose.addEventListener('click', function () { hideBar(); remember(); });
+  sheetClose.addEventListener('click', closeSheet);
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+
+  function note(msg) { sheetNote.textContent = msg; }
+  copyBtn.addEventListener('click', function () {
+    var url = location.href.split('#')[0];
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      note(ok ? '링크를 복사했어요. 크롬에 붙여넣어 주세요.' : '아래 주소를 길게 눌러 복사하세요: ' + url);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        note('링크를 복사했어요. 크롬에 붙여넣어 주세요.');
+      }, fallback);
+    } else { fallback(); }
+  });
+
+  chromeBtn.addEventListener('click', function () {
+    var url = location.href.split('#')[0];
+    var bare = url.replace(/^https?:\/\//, '');
+    location.href = 'intent://' + bare + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+  });
+})();
+</script>
+
 </body>
 </html>

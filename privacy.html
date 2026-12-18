@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>개인정보처리방침 · 치킨 저금통 · 무지출 챌린지</title>
+<meta name="theme-color" content="#EA580C">
+<meta name="description" content="치킨 저금통 · 무지출 챌린지 개인정보처리방침 — 회원가입·서버 전송 없이 기기 안(localStorage)에만 기록을 저장하며 개인정보를 수집하지 않습니다.">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<style>
+  :root {
+    --bg: #FFF9F0; --card: #FFFFFF; --soft: #FEF3DF; --text: #2D1E12; --sub: #7C634E;
+    --border: #F2DFC2; --accent: #EA580C;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17120E; --card: #221B15; --soft: #2D231A; --text: #FFF7ED; --sub: #C7B29E; --border: #3D2F23; --accent: #FB923C; }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    line-height: 1.68; -webkit-text-size-adjust: 100%; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 18px calc(48px + env(safe-area-inset-bottom)); }
+  .back { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
+    color: var(--sub); text-decoration: none; margin-bottom: 18px; }
+  .back:hover { color: var(--accent); }
+  .head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .head .logo { width: 44px; height: 44px; border-radius: 12px; background: var(--soft);
+    display: flex; align-items: center; justify-content: center; font-size: 24px; }
+  h1 { font-size: 25px; letter-spacing: -.02em; margin: 0 0 4px; }
+  .meta { font-size: 12.5px; color: var(--sub); margin: 0 0 22px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 22px 20px 6px; box-shadow: 0 10px 26px rgba(15, 23, 42, .05); }
+  h2 { font-size: 15.5px; letter-spacing: -.01em; margin: 20px 0 8px; color: var(--text); }
+  h2:first-child { margin-top: 2px; }
+  p { margin: 0 0 12px; font-size: 14px; color: var(--sub); }
+  p b { color: var(--text); font-weight: 700; }
+  ul, ol { margin: 0 0 12px; padding-left: 20px; font-size: 14px; color: var(--sub); }
+  li { margin-bottom: 4px; }
+  a { color: var(--accent); word-break: break-all; }
+  .note { background: var(--soft); border-radius: 12px; padding: 12px 14px; font-size: 13px;
+    color: var(--sub); margin: 14px 0 18px; }
+  .note b { color: var(--text); }
+  footer { margin-top: 20px; font-size: 12px; color: var(--sub); text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← 치킨 저금통 앱으로 돌아가기</a>
+  <div class="head">
+    <div class="logo">🐷</div>
+    <div>
+      <h1>개인정보처리방침</h1>
+      <p class="meta">치킨 저금통 · 무지출 챌린지 · 시행일 2026년 12월 18일</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>한 줄 요약</b> — 이 앱은 회원가입도, 서버 전송도 없습니다. 입력한 기록은 이용자 기기 안에만 저장되고,
+    운영자는 어떠한 개인정보도 수집·저장·제3자 제공하지 않습니다.
+  </div>
+
+  <div class="card">
+    <h2>1. 총칙</h2>
+    <p>본 개인정보처리방침은 <b>치킨 저금통 · 무지출 챌린지</b>(이하 "앱")이 이용자의 개인정보를 어떻게 다루는지 알려 드립니다. 앱은 회원가입이 없으며, 운영자는 이용자의 개인정보를 수집하지 않습니다.</p>
+    <h2>2. 수집하는 개인정보</h2>
+    <p>앱은 이름, 전화번호, 주소, 생년월일, 이메일, 위치, 연락처, 사진 등 <b>어떠한 개인정보도 수집하지 않습니다.</b> 계정을 만들지 않고, 이용자를 식별할 수 있는 정보를 요구하지 않습니다.</p>
+    <h2>3. 기록 데이터의 저장 위치</h2>
+    <p>앱에서 입력한 기록(참은 항목·금액·날짜, 치킨 가격 기준)은 서버로 전송되지 않고 <b>이용자의 기기 브라우저(localStorage)에만</b> 저장됩니다. 운영자는 이 기록을 열람할 수 없으며, 어떤 서버에도 사본이 남지 않습니다.</p>
+    <h2>4. 제3자 제공 및 처리 위탁</h2>
+    <p>앱은 개인정보를 제3자에게 제공하지 않으며, 처리 업무를 위탁하지 않습니다. 광고·분석 도구(Google Analytics, 광고 식별자, 맞춤 광고 SDK 등)를 사용하지 않습니다.</p>
+    <h2>5. 기기 권한</h2>
+    <p>앱은 카메라·위치·연락처·마이크 권한을 요청하지 않습니다. '인증샷 카드'는 기기 안에서 그림으로 만들어지며, 저장하거나 공유할 때만 이용자가 고른 앱(사진첩·메신저 등)으로 전달됩니다.</p>
+    <h2>6. 공유 기능</h2>
+    <p>이용자가 <b>공유</b> 버튼을 눌렀을 때만 기기의 공유 창이 열리고, 이용자가 고른 상대나 앱으로 내용이 전달됩니다. 운영자는 그 내용을 받지 않습니다.</p>
+    <h2>7. 아동의 개인정보</h2>
+    <p>앱은 만 14세 미만 아동의 개인정보를 수집하지 않습니다. 앱은 나이와 관계없이 개인정보를 받지 않으므로, 아동이 사용해도 운영자에게 개인정보가 전달되지 않습니다.</p>
+    <h2>8. 이용자의 권리와 데이터 삭제</h2>
+    <ul>
+      <li>앱 안의 <b>삭제</b> 기능으로 기록을 직접 지울 수 있습니다.</li>
+      <li>브라우저 설정에서 <b>사이트 데이터 삭제</b>를 하면 저장된 기록이 모두 지워집니다.</li>
+      <li>앱을 삭제(제거)해도 기기에 저장된 기록이 함께 삭제됩니다.</li>
+      <li>운영자는 이용자의 데이터를 보관하지 않으므로, 별도의 삭제 요청을 받을 데이터가 없습니다.</li>
+    </ul>
+    <h2>9. 안전성 확보 조치</h2>
+    <p>앱의 기록은 외부로 전송되지 않고 기기 안에만 남습니다. 기기 잠금(화면 잠금)을 사용하시면 다른 사람이 앱을 열어 보는 것을 막을 수 있습니다.</p>
+    <h2>10. 웹 호스팅</h2>
+    <p>앱의 웹 파일은 GitHub Pages(https://pages.github.com)를 통해 정적 파일로 제공됩니다. 이 과정에서 접속 기록(IP 주소 등)이 호스팅 사업자의 서버 로그에 남을 수 있으며, 이는 GitHub의 개인정보처리방침을 따릅니다. 운영자는 이 로그에 접근하거나 이를 별도로 수집·이용하지 않습니다.</p>
+    <h2>11. 방침의 변경</h2>
+    <p>본 방침이 바뀌면 이 페이지에 변경 내용과 시행일을 게시합니다. 중요한 변경이 있는 경우 앱 화면에서 안내합니다.</p>
+    <h2>12. 문의처</h2>
+    <p>개인정보 처리에 관한 문의는 아래 GitHub 저장소의 이슈(Issues)로 남겨 주세요.</p>
+    <p><a href="https://github.com/somo0617-bit/no-spend-piggy/issues" target="_blank" rel="noopener">github.com/somo0617-bit/no-spend-piggy/issues</a></p>
+    <h2>13. 앱 정보</h2>
+    <ul>
+      <li>앱 이름: 치킨 저금통 · 무지출 챌린지</li>
+      <li>제공 형태: 웹 앱(PWA) · Android 앱(패키지명 com.app.chickenpiggy)</li>
+      <li>개인정보처리방침 URL: <span>https://somo0617-bit.github.io/no-spend-piggy/privacy.html</span></li>
+      <li>시행일: 2026년 12월 18일</li>
+    </ul>
+  </div>
+
+  <footer>© 2026 치킨 저금통 · 무지출 챌린지 · 본 방침은 위 시행일부터 적용됩니다.</footer>
+</div>
+</body>
+</html>
