@@ -711,6 +711,23 @@
     transform: translateX(-50%) translateY(0);
   }
 </style>
+<!-- Google Analytics 4 (GA4) — 익명 사용 통계 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-275HFJ6Q5D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.APP_KEY = 'no-spend-piggy';
+  gtag('js', new Date());
+  gtag('config', 'G-275HFJ6Q5D', { send_page_view: false });
+  gtag('event', 'page_view', { app_name: window.APP_KEY, page_title: document.title, page_location: location.href });
+  window.gaEvent = function (name, params) {
+    try {
+      var p = { app_name: window.APP_KEY };
+      if (params) { for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k]; } }
+      gtag('event', name, p);
+    } catch (e) {}
+  };
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -1371,6 +1388,7 @@
     const shareBtn = document.getElementById("shotShare");
     shareBtn.hidden = typeof navigator.share !== "function";
     document.getElementById("shotModal").classList.add("open");
+    if (window.gaEvent) window.gaEvent('app_action', { action: 'shot_created' });
   }
 
   function closeShot() {
@@ -1401,6 +1419,7 @@
         const res = String(window.PiggyBridge.saveImage(shotDataUrl, name));
         if (res.indexOf("ok") === 0) {
           showToast("🖼 갤러리에 저장했어요");
+          if (window.gaEvent) window.gaEvent('app_action', { action: 'shot_saved' });
           closeShot();
         } else {
           showToast("저장이 안 됐어요 · 이미지를 길게 눌러 저장해 주세요");
@@ -1421,6 +1440,7 @@
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 20000);
       showToast("📥 이미지를 저장했어요");
+      if (window.gaEvent) window.gaEvent('app_action', { action: 'shot_saved' });
     } catch (e) {
       showToast("저장이 안 되면 이미지를 길게 눌러 저장해 주세요");
     }
@@ -1434,11 +1454,13 @@
         const file = new File([shotBlob], shotFileName(), { type: "image/png" });
         if (navigator.canShare({ files: [file] })) {
           await navigator.share({ files: [file], title: "치킨 저금통", text });
+          if (window.gaEvent) window.gaEvent('app_action', { action: 'shot_shared' });
           return;
         }
       }
       if (navigator.share) {
         await navigator.share({ title: "치킨 저금통", text });
+        if (window.gaEvent) window.gaEvent('app_action', { action: 'shot_shared' });
         return;
       }
       showToast("이 브라우저에서는 공유가 안 돼요 · 저장해서 올려 주세요");
@@ -1459,6 +1481,7 @@
     triggerAnimation();
     showToast(`🐷 +${fmtWon(num)} 저금통에 쏙!`);
     render();
+    if (window.gaEvent) window.gaEvent('app_action', { action: 'save' });
   }
 
   document.querySelectorAll(".preset-btn").forEach(btn => {
@@ -1702,6 +1725,12 @@
   var deferred = null;
   var shown = false;
   var done = false;
+  var installAcceptedSent = false;
+  function reportInstallAccepted(src) {
+    if (installAcceptedSent) return;
+    installAcceptedSent = true;
+    if (window.gaEvent) window.gaEvent('pwa_install_accepted', { placement: src });
+  }
 
   function isStandalone() {
     try {
@@ -1752,6 +1781,7 @@
     done = true;
     hideBar();
     remember();
+    reportInstallAccepted('appinstalled');
   });
   setTimeout(showBar, 1200);
 
@@ -1803,13 +1833,14 @@
   function closeSheet() { sheet.classList.remove('is-open'); }
 
   goBtn.addEventListener('click', function () {
+    if (window.gaEvent) window.gaEvent('pwa_install_banner_click', { placement: 'bar' });
     if (deferred && typeof deferred.prompt === 'function') {
       var p = deferred;
       deferred = null;
       p.prompt();
       if (p.userChoice && p.userChoice.then) {
         p.userChoice.then(function (r) {
-          if (r && r.outcome === 'accepted') { done = true; remember(); }
+          if (r && r.outcome === 'accepted') { done = true; remember(); reportInstallAccepted('bar'); }
           hideBar();
         })['catch'](function () { hideBar(); });
       } else { hideBar(); }
@@ -1825,6 +1856,7 @@
 
   function note(msg) { sheetNote.textContent = msg; }
   copyBtn.addEventListener('click', function () {
+    if (window.gaEvent) window.gaEvent('pwa_install_banner_click', { placement: 'sheet_copy' });
     var url = location.href.split('#')[0];
     function fallback() {
       var ta = document.createElement('textarea');
@@ -1849,6 +1881,7 @@
   });
 
   chromeBtn.addEventListener('click', function () {
+    if (window.gaEvent) window.gaEvent('pwa_install_banner_click', { placement: 'sheet_chrome' });
     var url = location.href.split('#')[0];
     var bare = url.replace(/^https?:\/\//, '');
     location.href = 'intent://' + bare + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
